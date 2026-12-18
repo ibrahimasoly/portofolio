@@ -1,0 +1,16 @@
+<section class="hero sc-act--pinned" data-sc-act="pin" data-sc-span="1.35">
+  <div class="hero-stage sc-stage" data-sc-stage>
+    <div class="hero-copy">
+      <h1>{{ profile.name }}</h1>
+      <p>{{ profile.pitch }}</p>
+      <div class="actions">
+        <a class="btn btn--lamp" routerLink="/" fragment="contact">Me contacter</a>
+        <a class="btn btn--outline" routerLink="/" fragment="projets">Voir les projets</a>
+      </div>
+    </div>
+    <div class="hero-figure">
+      <img class="hero-photo" [src]="profile.portrait" width="1213" height="1297" fetchpriority="high"
+        [alt]="profile.name + ', en manteau noir, devant un bureau de développeur'">
+    </div>
+  </div>
+</section>

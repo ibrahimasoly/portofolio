@@ -1,28 +1,29 @@
-import { Routes } from '@angular/router';
-import { AproposComponent } from './components/apropos/apropos.component';
-import { AppComponent } from './app.component';
-import { AcceuilComponent } from './components/acceuil/acceuil.component';
-import { ProjetComponent } from './components/projet/projet.component';
-import { CompetenceComponent } from './components/competence/competence.component';
-import { ContactComponent } from './components/contact/contact.component';
-import { CabinetMedicalComponent } from './components/cabinet-medical/cabinet-medical.component';
-import { IbeComponent } from './components/ibe/ibe.component';
-import { BusTransportComponent } from './components/bus-transport/bus-transport.component';
-import { MyLogementComponent } from './components/my-logement/my-logement.component';
-import { BackEcomComponent } from './components/back-ecom/back-ecom.component';
+import { inject } from '@angular/core';
+import { Route, Router, Routes } from '@angular/router';
+import { HomeComponent } from './pages/home/home.component';
+
+/** Garde les adresses de l'ancien site valides. */
+const redirectToSection = (path: string, section?: string): Route => ({
+  path,
+  pathMatch: 'full',
+  redirectTo: () => inject(Router).parseUrl(section ? `/#${section}` : '/'),
+});
 
 export const routes: Routes = [
-    {path:'acceuil', component:AcceuilComponent, children:[
-        {path:'propo', component:AproposComponent},
-        {path:'competence', component:CompetenceComponent},
-        {path:'projets', component:ProjetComponent},
-        {path:'contact', component:ContactComponent},
-    ]},
-    {path:'home', component:IbeComponent},
-    {path:'cabinet', component:CabinetMedicalComponent},
-    {path:'busTransport', component:BusTransportComponent},
-    {path:'myLogoment', component:MyLogementComponent},
-    {path:'ecommerce', component:BackEcomComponent},
-    {path:'',pathMatch:'full', redirectTo:'home'}
-    
+  { path: '', pathMatch: 'full', component: HomeComponent, title: 'Ibrahima Soly Coulibaly, ingénieur logiciel à Bamako' },
+  redirectToSection('home'),
+  redirectToSection('acceuil'),
+  redirectToSection('acceuil/propo'),
+  redirectToSection('acceuil/competence', 'competences'),
+  redirectToSection('acceuil/projets', 'projets'),
+  redirectToSection('acceuil/contact', 'contact'),
+  redirectToSection('cabinet', 'projets'),
+  redirectToSection('busTransport', 'projets'),
+  redirectToSection('myLogoment', 'projets'),
+  redirectToSection('ecommerce', 'projets'),
+  {
+    path: '**',
+    loadComponent: () => import('./pages/not-found/not-found.component').then((m) => m.NotFoundComponent),
+    title: 'Page introuvable, Ibrahima Soly Coulibaly',
+  },
 ];

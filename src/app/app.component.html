@@ -1,6 +1,5 @@
-
-<app-header ></app-header>
-<div class="container mx-auto">
-    <router-outlet></router-outlet>
-</div>
-<app-footer></app-footer>
+<a class="skip-link" href="#contenu" (click)="skipToContent($event, main)">Aller au contenu</a>
+<app-header />
+<main #main id="contenu" tabindex="-1">
+  <router-outlet />
+</main>

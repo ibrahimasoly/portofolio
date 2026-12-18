@@ -1,0 +1,55 @@
+app-header, app-home, app-hero, app-projects, app-experience, app-skills, app-education, app-contact, app-not-found { display: block; }
+app-icon { display: contents; }
+
+/* Arrivée directe sur une ancre. Les liens internes passent par ViewportScroller (app.component.ts). */
+html { scroll-padding-top: var(--header-height); }
+body { letter-spacing: 0; }
+main:focus { outline: none; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { font-family: var(--sc-font-display); font-weight: 700; line-height: 1.06; letter-spacing: -0.025em; text-wrap: balance; }
+h2 { font-size: clamp(2.1rem, 4.4vw, 3.6rem); }
+h3 { font-size: 1.35rem; line-height: 1.2; letter-spacing: -0.01em; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.icon { width: 1em; height: 1em; flex: none; fill: currentColor; }
+.wrap { width: min(1200px, 100% - 2 * var(--gutter)); margin-inline: auto; }
+.soft { color: var(--ink-soft); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.skip-link { position: fixed; left: -999px; z-index: 90; padding: 12px; background: var(--bg); }
+.skip-link:focus { left: 12px; top: 12px; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 9px; min-height: 48px; padding: 0 22px;
+  border: 2px solid transparent; border-radius: 12px; background: var(--field); color: var(--on-field);
+  font-weight: 650; text-decoration: none; white-space: nowrap; cursor: pointer;
+  transition: transform 0.14s var(--sc-ease-out), background-color 0.14s;
+}
+.btn:hover { background: var(--field-hover); }
+.btn:active { transform: scale(0.97); }
+.btn .icon { font-size: 1.2em; }
+.btn--small { min-height: 44px; padding: 0 16px; }
+.btn--light { background: var(--on-field); color: var(--field); }
+.btn--light:hover { background: color-mix(in oklab, var(--on-field) 88%, var(--field)); }
+.btn--lamp { background: var(--lamp); color: var(--on-lamp); }
+.btn--lamp:hover { background: var(--lamp-hover); }
+.btn--outline { background: none; color: inherit; border-color: currentColor; }
+.btn--outline:hover { background: color-mix(in oklab, currentColor 14%, transparent); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.icon-button {
+  display: grid; place-items: center; min-width: 44px; min-height: 44px;
+  border: 0; border-radius: 10px; background: none; font-size: 1.35rem; cursor: pointer;
+}
+.icon-button:hover { background: color-mix(in oklab, var(--ink) 9%, transparent); }
+
+.techs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+.techs li {
+  display: flex; align-items: center; gap: 8px; padding: 5px 12px 5px 7px;
+  border-radius: 10px; background: #fff; color: #1b1b1f; font-size: 0.95rem; font-weight: 600;
+}
+.techs li:not(:has(img)) { padding-left: 12px; }
+.techs img { width: 26px; height: 26px; object-fit: contain; }
+
+.not-found { display: grid; gap: 20px; justify-items: start; align-content: center; min-height: 100svh; }
+.not-found h1 { font-size: clamp(2.2rem, 5vw, 4rem); }

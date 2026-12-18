@@ -1,0 +1,29 @@
+<section id="contact" class="contact">
+  <div class="wrap split">
+    <div>
+      <h2>Travaillons ensemble</h2>
+      <ul class="channels">
+        @for (channel of channels; track channel.label) {
+          <li>
+            <a [href]="channel.url" [attr.target]="channel.external ? '_blank' : null" [attr.rel]="channel.external ? 'noopener' : null">
+              <app-icon [name]="channel.icon" /><span><strong>{{ channel.label }}</strong>{{ channel.text }}</span>
+            </a>
+          </li>
+        }
+      </ul>
+    </div>
+    <form (submit)="send($event, name.value, message.value)">
+      <label>Votre nom<input #name name="name" autocomplete="name" required></label>
+      <label>Votre message<textarea #message name="message" rows="6" required></textarea></label>
+      <div class="actions">
+        <button class="btn btn--light" type="submit" value="whatsapp"><app-icon name="whatsapp" />Envoyer par WhatsApp</button>
+        <button class="btn btn--outline" type="submit" value="email"><app-icon name="mail" />Envoyer par e-mail</button>
+      </div>
+      <p class="form-hint">Votre message s'ouvre dans l'application choisie. Il vous reste à l'envoyer.</p>
+    </form>
+  </div>
+  <footer class="wrap site-footer">
+    <span>{{ profile.name }}, {{ year }}</span>
+    <a [href]="profile.githubUrl" target="_blank" rel="noopener"><app-icon name="github" />GitHub</a>
+  </footer>
+</section>

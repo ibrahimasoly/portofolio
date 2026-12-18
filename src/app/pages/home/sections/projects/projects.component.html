@@ -1,0 +1,67 @@
+<section #track class="worlds" aria-labelledby="projects-title" [style.height.vh]="(projects.length + 0.55) * 135">
+  <span id="projets" class="worlds-anchor"></span>
+  <h2 id="projects-title" class="visually-hidden">Projets</h2>
+  <div class="scene">
+    <div aria-hidden="true">
+      @for (project of projects; track project.slug) {
+        <div class="backdrop" [class.backdrop--subject]="!project.device" [style.--base]="project.baseColor">
+          <img [src]="project.backdrop" alt="" loading="lazy">
+        </div>
+      }
+    </div>
+    <div class="devices" aria-hidden="true">
+      <div class="phone">
+        <div class="screen">
+          @for (project of phoneProjects; track project.slug) {
+            @for (screen of project.screens; track screen.src) {
+              <img [src]="screen.src" [attr.data-project]="project.slug" alt="" loading="lazy">
+            }
+          }
+        </div>
+      </div>
+      <div class="laptop">
+        <div class="screen">
+          @for (project of laptopProjects; track project.slug) {
+            @for (screen of project.screens; track screen.src) {
+              <img [src]="screen.src" [attr.data-project]="project.slug" alt="" loading="lazy">
+            }
+          }
+        </div>
+        <div class="laptop-base"></div>
+      </div>
+    </div>
+    <div aria-hidden="true">
+      @for (project of projects; track project.slug) {
+        @if (project.object; as object) {
+          <img class="world-object" [src]="object.src" [attr.data-project]="project.slug" alt="" loading="lazy">
+        }
+      }
+    </div>
+    @for (project of projects; track project.slug; let index = $index) {
+      <article class="story" [class.story--dark]="project.textTone === 'dark'" [class.story--narrow]="!project.device"
+        [class.is-active]="index === activeIndex()" [class.is-past]="index < activeIndex()">
+        <h3>{{ project.name }}</h3>
+        <p>{{ project.summary }}</p>
+        <ul class="techs">
+          @for (technology of project.technologies; track technology.name) {
+            <li>@if (technology.logo) {<img [src]="technology.logo" width="100" height="100" alt="">}{{ technology.name }}</li>
+          }
+        </ul>
+        <button class="btn" type="button" [attr.aria-label]="'Voir le projet ' + project.name" (click)="dialog.open(project)">Voir le projet</button>
+      </article>
+    }
+    <nav class="world-nav" aria-label="Choisir un projet">
+      <ol>
+        @for (project of projects; track project.slug; let index = $index) {
+          <li>
+            <button type="button" [attr.aria-label]="project.name" [attr.aria-current]="index === activeIndex()" (click)="goTo(index)">
+              <img [src]="project.object?.src ?? project.backdrop" [class.thumbnail]="!project.object" alt="" loading="lazy">
+              <span>{{ project.shortName }}</span>
+            </button>
+          </li>
+        }
+      </ol>
+    </nav>
+  </div>
+</section>
+<app-project-dialog #dialog />

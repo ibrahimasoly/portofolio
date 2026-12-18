@@ -1,32 +1,9 @@
-/* You can add global styles to this file, and also import other style files */
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import './vendor/scrollcraft/scrollcraft.css';
+@import './styles/tokens.css';
+@import './styles/base.css';
+@import './styles/header.css';
+@import './styles/hero.css';
+@import './styles/projects.css';
+@import './styles/sections.css';
 
-h1{
-    @apply  text-2xl
-}
-a,p,span{
-    @apply font-secondary
-}
-.bn{
-    @apply bg-primary rounded-full p-3 border-2
-    border-black font-primary
-    shadow-xl active:shadow-gray-500
-}
-.bn_cv{
-    @apply hover:bg-text-primary hover:text-white rounded-full p-3 border-2 border-black font-primary
-     shadow-xl active:shadow-gray-500
-}
-.bn_icon{
-    @apply text-3xl
-}
-h1, h2, h3{
-    @apply font-primary font-bold
-}
-h2{
-    @apply text-xl
-}
-h3{
-    @apply text-lg
-}
+@tailwind utilities;

@@ -23,16 +23,17 @@
             "assets": [
               {
                 "glob": "**/*",
-                "input": "public"
+                "input": "public",
+                "ignore": [
+                  "assets/images/{back_ecom,bus,cabinet,logement,svg}/**",
+                  "assets/images/*.*"
+                ]
               }
             ],
             "styles": [
-              "node_modules/swiper/swiper-bundle.min.css",
               "src/styles.css"
             ],
-            "scripts": [
-              "node_modules/swiper/swiper-bundle.min.js"
-            ]
+            "scripts": []
           },
           "configurations": {
             "production": {
