@@ -1,12 +1,12 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import Swiper from 'swiper';
 
 @Component({
-  selector: 'app-my-logement',
-  standalone: true,
-  imports: [],
-  templateUrl: './my-logement.component.html',
-  styleUrl: './my-logement.component.css'
+    selector: 'app-my-logement',
+    imports: [],
+    templateUrl: './my-logement.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrl: './my-logement.component.css'
 })
 export class MyLogementComponent {
   isModalOpen=false;
