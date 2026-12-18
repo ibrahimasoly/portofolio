@@ -1,12 +1,12 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 @Component({
-  selector: 'app-apropos',
-  standalone: true,
-  imports: [RouterLink],
-  templateUrl: './apropos.component.html',
-  styleUrl: './apropos.component.css'
+    selector: 'app-apropos',
+    imports: [RouterLink],
+    templateUrl: './apropos.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrl: './apropos.component.css'
 })
 export class AproposComponent {
 

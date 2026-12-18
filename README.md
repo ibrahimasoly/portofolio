@@ -1,27 +1,27 @@
 # Portofolio
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.0.6.
+Portfolio d'Ibrahima Soly Coulibaly, ingénieur logiciel. Il présente mon profil, mes compétences et mes projets.
 
-## Development server
+## Technologies
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+Angular 22, TypeScript et Tailwind CSS.
 
-## Code scaffolding
+Animations au défilement : [scroll-craft](https://github.com/nateherkai/scroll-craft) (MIT), copié dans `src/vendor/scrollcraft`. Icônes : [Remix Icon](https://remixicon.com) (Apache-2.0).
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+## Installation
 
-## Build
+```bash
+npm install
+npm start
+```
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+Le site est ensuite disponible sur http://localhost:4200.
 
-## Running unit tests
+## Commandes
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
-
-## Running end-to-end tests
-
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+| Commande | Rôle |
+|---|---|
+| `npm start` | Lancer le serveur de développement |
+| `npm run build` | Créer le build de production dans `dist/` |
+| `npm test` | Lancer les tests unitaires |
+| `npm run deploy` | Publier le site sur GitHub Pages |

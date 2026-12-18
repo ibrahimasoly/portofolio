@@ -23,16 +23,17 @@
             "assets": [
               {
                 "glob": "**/*",
-                "input": "public"
+                "input": "public",
+                "ignore": [
+                  "assets/images/{back_ecom,bus,cabinet,logement,svg}/**",
+                  "assets/images/*.*"
+                ]
               }
             ],
             "styles": [
-              "node_modules/swiper/swiper-bundle.min.css",
               "src/styles.css"
             ],
-            "scripts": [
-              "node_modules/swiper/swiper-bundle.min.js"
-            ]
+            "scripts": []
           },
           "configurations": {
             "production": {
@@ -101,5 +102,31 @@
   },
   "cli": {
     "analytics": "44a5e4c1-c93b-4c8f-8372-f9fc8a4e3b87"
+  },
+  "schematics": {
+    "@schematics/angular:component": {
+      "type": "component"
+    },
+    "@schematics/angular:directive": {
+      "type": "directive"
+    },
+    "@schematics/angular:service": {
+      "type": "service"
+    },
+    "@schematics/angular:guard": {
+      "typeSeparator": "."
+    },
+    "@schematics/angular:interceptor": {
+      "typeSeparator": "."
+    },
+    "@schematics/angular:module": {
+      "typeSeparator": "."
+    },
+    "@schematics/angular:pipe": {
+      "typeSeparator": "."
+    },
+    "@schematics/angular:resolver": {
+      "typeSeparator": "."
+    }
   }
 }

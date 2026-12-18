@@ -1,0 +1,22 @@
+.topbar {
+  position: fixed; inset: 0 0 auto; z-index: 60; display: flex; align-items: center; gap: 26px;
+  height: var(--header-height); padding: 0 var(--gutter); background: var(--bg); border-bottom: 1px solid var(--line);
+}
+.brand { margin-right: auto; font: 700 1.06rem var(--sc-font-display); text-decoration: none; white-space: nowrap; }
+.topbar nav { display: flex; gap: 24px; }
+.topbar nav a { padding: 10px 0; text-decoration: none; }
+.topbar nav a:hover { text-decoration: underline; }
+.topbar-tools { display: flex; align-items: center; gap: 4px; }
+.menu-toggle, .when-narrow { display: none; }
+
+@media (max-width: 860px) {
+  .topbar { gap: 6px; padding: 0 16px; }
+  .when-wide { display: none; }
+  .when-narrow { display: inline; }
+  .menu-toggle { display: grid; }
+  .topbar nav { display: none; }
+  .topbar nav.is-open {
+    position: absolute; inset: var(--header-height) 0 auto; display: grid; gap: 0;
+    padding: 8px 20px 18px; background: var(--bg); border-bottom: 1px solid var(--line);
+  }
+}

@@ -1,14 +1,14 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { routes } from '../../app.routes';
 import { Router } from '@angular/router';
 import { NgClass } from '@angular/common';
 
 @Component({
-  selector: 'app-projet',
-  standalone: true,
-  imports: [NgClass],
-  templateUrl: './projet.component.html',
-  styleUrls: ['./projet.component.css']
+    selector: 'app-projet',
+    imports: [NgClass],
+    templateUrl: './projet.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrls: ['./projet.component.css']
 })
 export class ProjetComponent{
 

@@ -1,0 +1,30 @@
+<dialog #dialog class="project-dialog" aria-labelledby="project-dialog-title" (click)="closeOnBackdrop($event)">
+  <button class="icon-button project-dialog-close" type="button" aria-label="Fermer la fiche" (click)="close()">
+    <app-icon name="close" />
+  </button>
+  @if (project(); as project) {
+    <div class="project-dialog-body">
+      <h2 id="project-dialog-title">{{ project.name }}</h2>
+      <dl>
+        @for (detail of project.details; track detail.title) {
+          <div><dt>{{ detail.title }}</dt><dd>{{ detail.text }}</dd></div>
+        }
+      </dl>
+      <div class="gallery" tabindex="0" role="group" [attr.aria-label]="'Images de ' + project.name">
+        @for (image of images(); track image.src) {
+          <img [src]="image.src" [alt]="image.alt">
+        }
+      </div>
+      <ul class="techs">
+        @for (technology of project.technologies; track technology.name) {
+          <li>@if (technology.logo) {<img [src]="technology.logo" width="100" height="100" alt="">}{{ technology.name }}</li>
+        }
+      </ul>
+      <div class="actions">
+        @for (link of project.links; track link.url) {
+          <a class="btn" [href]="link.url" target="_blank" rel="noopener"><app-icon [name]="link.icon" />{{ link.label }}</a>
+        }
+      </div>
+    </div>
+  }
+</dialog>

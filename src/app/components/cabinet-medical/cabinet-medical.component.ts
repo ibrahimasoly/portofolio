@@ -1,13 +1,13 @@
 import { NgClass } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import Swiper from 'swiper'
 
 @Component({
-  selector: 'app-cabinet-medical',
-  standalone: true,
-  imports: [NgClass],
-  templateUrl: './cabinet-medical.component.html',
-  styleUrl: './cabinet-medical.component.css'
+    selector: 'app-cabinet-medical',
+    imports: [NgClass],
+    templateUrl: './cabinet-medical.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrl: './cabinet-medical.component.css'
 })
 export class CabinetMedicalComponent implements OnInit {
   isModalOpen=false;

@@ -1,0 +1,33 @@
+/* Palette « Nuit », tirée de l'image d'ouverture. tailwind.config.js reprend ces variables. */
+:root {
+  --field: #1a47c2;
+  --field-hover: #2557dd;
+  --on-field: #fff;
+  --accent: #1a47c2;
+  --bg: #f4f6fb;
+  --ink: #0d1326;
+  --ink-soft: #4f5872;
+  --night: #04070f;
+  --lamp: #ffb650;
+  --lamp-hover: #ffc878;
+  --on-lamp: #1a1206;
+  --line: color-mix(in oklab, var(--ink) 16%, transparent);
+  --gutter: clamp(20px, 4.5vw, 72px);
+  --header-height: 64px;
+
+  --sc-canvas: var(--bg);
+  --sc-ink: var(--ink);
+  --sc-ink-soft: var(--ink-soft);
+  --sc-accent: var(--field);
+  --sc-accent-ink: var(--on-field);
+  --sc-font-display: 'Funnel Display', system-ui, sans-serif;
+  --sc-font-text: 'Funnel Sans', system-ui, sans-serif;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --accent: #8fb0ff;
+  --bg: #0b101d;
+  --ink: #edf1fa;
+  --ink-soft: #aab4cc;
+}

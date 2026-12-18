@@ -1,0 +1,26 @@
+<section id="experiences" class="section">
+  <div class="wrap split">
+    <div class="split-title">
+      <h2>Expériences</h2>
+      <p class="soft">Du terrain à la salle de cours.</p>
+    </div>
+    <ol class="timeline">
+      @for (experience of experiences; track experience.period) {
+        <li data-sc-in>
+          <span class="badge"><app-icon [name]="experience.icon" /></span>
+          <div>
+            <p class="period">{{ experience.period }}</p>
+            <h3>{{ experience.role }}</h3>
+            <p class="soft">{{ experience.place }}</p>
+            <p>
+              {{ experience.description }}
+              @if (experience.link; as link) {
+                <a [href]="link.url" target="_blank" rel="noopener">{{ link.label }}</a>
+              }
+            </p>
+          </div>
+        </li>
+      }
+    </ol>
+  </div>
+</section>

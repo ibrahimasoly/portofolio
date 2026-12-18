@@ -1,0 +1,51 @@
+/* Le bureau de nuit se fond dans la page ; la lumière s'allume à l'arrivée. */
+.hero { height: 135vh; background: var(--night); color: #fff; }
+.hero :focus-visible { outline-color: #fff; }
+.hero-stage {
+  padding-top: var(--header-height);
+  background: radial-gradient(60vw 70vh at 4% 108%, rgb(20 62 190 / 0.5), transparent 70%), var(--night);
+}
+.hero-copy {
+  position: absolute; left: var(--gutter); top: 50%; z-index: 6; width: min(44%, 640px);
+  transform: translateY(calc(-50% - var(--sc-p, 0) * 16vh));
+}
+.hero h1 { font-size: clamp(2.5rem, 5.1vw, 5rem); font-weight: 800; line-height: 0.98; }
+.hero-copy p { max-width: min(33em, 36vw); margin: 22px 0 30px; font-size: clamp(1.05rem, 1.45vw, 1.3rem); line-height: 1.5; }
+.hero-figure {
+  --fade: linear-gradient(to right, transparent, rgb(0 0 0 / 0.12) 8%, rgb(0 0 0 / 0.5) 18%, rgb(0 0 0 / 0.88) 28%, #000 36%);
+  position: absolute; inset: var(--header-height) 0 0 auto; width: min(66%, 132vh); overflow: hidden;
+  -webkit-mask-image: var(--fade); mask-image: var(--fade);
+}
+.hero-photo {
+  width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%;
+  transform: scale(calc(1 + var(--sc-p, 0) * 0.07)); transform-origin: 55% 30%; will-change: transform;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-photo { animation: light-up 1.5s var(--sc-ease-out) both; }
+  @keyframes light-up { from { filter: brightness(0.3) saturate(0.5); } to { filter: none; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-copy, .hero-photo { --sc-p: 0 !important; }
+}
+@media (min-width: 861px) and (max-width: 1120px) {
+  .hero-figure { width: 60%; }
+}
+@media (max-width: 860px) {
+  .hero-stage { background: var(--night); }
+  .hero-copy { top: 84px; right: var(--gutter); width: auto; transform: translateY(calc(var(--sc-p, 0) * -8vh)); }
+  .hero-copy p { max-width: 33em; margin: 14px 0 20px; }
+  .hero .btn { padding: 0 15px; }
+  .hero-figure {
+    --fade: linear-gradient(transparent, rgb(0 0 0 / 0.6) 5%, #000 11%);
+    inset: auto 0 0; width: 100%; height: calc(100% - 335px);
+  }
+  .hero-photo { object-position: 54% 0; }
+}
+@media (max-width: 860px) and (max-height: 720px) {
+  .hero-figure { height: calc(100% - 292px); }
+  .hero-copy { top: 76px; }
+  .hero h1 { font-size: 2.15rem; }
+  .hero-copy p { margin: 10px 0 14px; font-size: 0.98rem; line-height: 1.4; }
+  .hero .actions { flex-wrap: nowrap; gap: 8px; }
+  .hero .btn { min-height: 44px; padding: 0 12px; font-size: 0.95rem; }
+}

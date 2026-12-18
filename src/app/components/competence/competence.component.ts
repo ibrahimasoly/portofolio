@@ -1,11 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
-  selector: 'app-competence',
-  standalone: true,
-  imports: [],
-  templateUrl: './competence.component.html',
-  styleUrl: './competence.component.css'
+    selector: 'app-competence',
+    imports: [],
+    templateUrl: './competence.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrl: './competence.component.css'
 })
 export class CompetenceComponent {
 

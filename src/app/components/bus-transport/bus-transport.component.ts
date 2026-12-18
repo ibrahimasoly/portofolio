@@ -1,12 +1,12 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import Swiper from 'swiper';
 
 @Component({
-  selector: 'app-bus-transport',
-  standalone: true,
-  imports: [],
-  templateUrl: './bus-transport.component.html',
-  styleUrl: './bus-transport.component.css'
+    selector: 'app-bus-transport',
+    imports: [],
+    templateUrl: './bus-transport.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrl: './bus-transport.component.css'
 })
 export class BusTransportComponent implements OnInit {
   isModalOpen=false;

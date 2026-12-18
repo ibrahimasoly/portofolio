@@ -1,0 +1,28 @@
+<section id="formation" class="section">
+  <div class="wrap">
+    <h2>Distinction et formation</h2>
+    <div class="award">
+      <figure data-sc-reveal="left" data-sc-reveal-at="0.1 0.42">
+        <img src="assets/images/projects/mineraux/backdrop.webp" width="1280" height="720" loading="lazy"
+          alt="Douze minéraux posés sur une table sombre, image d'illustration">
+      </figure>
+      <div>
+        <span class="award-icon"><app-icon name="trophy" /></span>
+        <h3>Première place ex æquo à l'AI League</h3>
+        <p>Pan-African Robotics Competition 2025, au Sénégal, avec l'équipe RobotsMali.</p>
+      </div>
+    </div>
+    <div class="credentials">
+      @for (column of columns; track column.title) {
+        <div>
+          <h3><app-icon [name]="column.icon" />{{ column.title }}</h3>
+          <ul>
+            @for (item of column.items; track item.title) {
+              <li><strong>{{ item.title }}</strong><span>{{ item.detail }}</span></li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+  </div>
+</section>

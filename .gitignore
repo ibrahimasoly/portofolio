@@ -40,3 +40,9 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# Documentation interne et outils IA (local uniquement, ne pas publier)
+/docs/
+/AGENTS.md
+/CLAUDE.md
+/.claude/

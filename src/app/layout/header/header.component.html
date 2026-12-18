@@ -1,0 +1,23 @@
+<header class="topbar">
+  <a class="brand" routerLink="/" [attr.aria-label]="profile.name + ', accueil'">
+    <span class="when-wide">{{ profile.name }}</span><span class="when-narrow">{{ profile.firstName }}</span>
+  </a>
+  <nav id="menu" aria-label="Navigation principale" [class.is-open]="menuOpen()">
+    @for (link of links; track link.fragment) {
+      <a routerLink="/" [fragment]="link.fragment" (click)="menuOpen.set(false)">{{ link.label }}</a>
+    }
+  </nav>
+  <div class="topbar-tools">
+    <button class="icon-button" type="button" (click)="themeService.toggle()"
+      [attr.aria-label]="isDark() ? 'Passer au thème clair' : 'Passer au thème sombre'">
+      <app-icon [name]="isDark() ? 'sun' : 'moon'" />
+    </button>
+    <a class="btn btn--small" routerLink="/" fragment="contact" (click)="menuOpen.set(false)">
+      <span class="when-wide">Me contacter</span><span class="when-narrow">Contact</span>
+    </a>
+    <button class="icon-button menu-toggle" type="button" aria-label="Menu" aria-controls="menu"
+      [attr.aria-expanded]="menuOpen()" (click)="menuOpen.set(!menuOpen())">
+      <app-icon [name]="menuOpen() ? 'close' : 'menu'" />
+    </button>
+  </div>
+</header>

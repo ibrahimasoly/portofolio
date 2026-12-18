@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { AproposComponent } from '../apropos/apropos.component';
 import { CompetenceComponent } from '../competence/competence.component';
@@ -9,15 +9,15 @@ import { PresentationComponent } from '../presentation/presentation.component';
 import { ProjetComponent } from '../projet/projet.component';
 
 @Component({
-  selector: 'app-acceuil',
-  standalone: true,
-  imports: [
-    RouterOutlet, ProjetComponent, AproposComponent, CompetenceComponent,
-    FooterComponent, HeaderComponent, PresentationComponent, ProjetComponent,
-    ContactComponent
-  ],
-  templateUrl: './acceuil.component.html',
-  styleUrl: './acceuil.component.css'
+    selector: 'app-acceuil',
+    imports: [
+        RouterOutlet, ProjetComponent, AproposComponent, CompetenceComponent,
+        FooterComponent, HeaderComponent, PresentationComponent, ProjetComponent,
+        ContactComponent
+    ],
+    templateUrl: './acceuil.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrl: './acceuil.component.css'
 })
 export class AcceuilComponent {
 

@@ -1,12 +1,12 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import Swiper from 'swiper';
 
 @Component({
-  selector: 'app-back-ecom',
-  standalone: true,
-  imports: [],
-  templateUrl: './back-ecom.component.html',
-  styleUrl: './back-ecom.component.css'
+    selector: 'app-back-ecom',
+    imports: [],
+    templateUrl: './back-ecom.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrl: './back-ecom.component.css'
 })
 export class BackEcomComponent {
   isModalOpen=false;
